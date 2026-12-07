@@ -5,7 +5,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader, random_split
 import rasterio
-from rasterio.transform import from_origin
+from rasterio.transform import Affine
 
 from pipeline import load_and_reduce_hyperspectral, extract_patches
 from model import TerraSpectraHybrid
@@ -34,7 +34,7 @@ def create_mock_hyperspectral_data(tif_path="data/sample_farm.tif", labels_path=
     labels[38:52, 35:50] = 2
 
     # Save as georeferenced GeoTIFF (Coordinates near Pune, Maharashtra)
-    transform = from_origin(west=73.8567, north=18.5204, xsize=0.0001, ysize=0.0001)
+    transform = Affine(0.0001, 0.0, 73.8567, 0.0, -0.0001, 18.5204)
     with rasterio.open(
         tif_path,
         "w",
