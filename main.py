@@ -13,7 +13,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = TerraSpectraHybrid().to(device)
 # Uncomment once you train and save weights:
-# model.load_state_dict(torch.load("terraspectra_vit.pth", map_location=device))
+model.load_state_dict(torch.load("terraspectra_vit.pth", map_location=device))
 model.eval()
 
 @app.post("/predict")
